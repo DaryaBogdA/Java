@@ -159,7 +159,8 @@ public class Main {
         String num_str = String.valueOf(num);
         if (num_str.length() < 2) {
             return false;
-        };
+        }
+        ;
 
         for (int i = 0; i < num_str.length() - 1; i++) {
             if (num_str.charAt(i) >= num_str.charAt(i + 1)) {
