@@ -2,7 +2,33 @@ import java.time.LocalDate;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String [] args){
+        AllTransports all = new AllTransports();
+
+        Trolleybus trolley = new Trolleybus(35, 20, "Electric", 60);
+        Bus bus = new Bus(40, 30, true, "Diesel", 80);
+
+        all.addTransport(bus);
+        all.addTransport(trolley);
+
+        Train train = new Train("Electric", 120);
+        train.addWagon(new Wagon(Wagon.Type.PLATZKART, 50));
+        train.addWagon(new Wagon(Wagon.Type.COUPE, 30));
+        train.addWagon(new Wagon(Wagon.Type.LUXURY, 10));
+        all.addTransport(train);
+
+        all.allCapacity();
+        all.allFreeSeats();
+        all.allBusySeats();
+
+        System.out.println("-----------------------All transports-----------------------");
+        all.show();
+        System.out.println();
+        System.out.println("-----------------------Wagons by train-----------------------");
+        train.showWagons();
+    }
+
+    public static void main_2() {
         Scanner scan = new Scanner(System.in);
         Bouquet bouquet = new Bouquet();
 

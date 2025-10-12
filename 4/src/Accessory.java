@@ -1,5 +1,3 @@
-import java.time.LocalDate;
-
 public class Accessory {
     private String name;
     private double price;
